@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتحاد شباب الدقهلية | Union of Dakahlia Youth</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        /* ===== CSS Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Official Brand Colors */
+            --primary-white: #FFFFFF;
+            --primary-purple: #402839;
+            --accent-gold: #F7A616;
+            --dark-purple: #2d1c29;
+            --light-purple: #5a3a4f;
+            
+            /* Typography */
+            --arabic-font: 'Amiri', serif;
+            --english-font: 'Raleway', sans-serif;
+            
+            /* Spacing */
+            --section-padding: 100px 0;
+            --container-padding: 0 20px;
+            --card-radius: 15px;
+            --transition-speed: 0.4s;
+            
+            /* App-like spacing */
+            --app-section-padding: 80px 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--arabic-font);
+            background-color: var(--primary-white);
+            color: #333;
+            line-height: 1.8;
+            overflow-x: hidden;
+            direction: rtl;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .english-text {
+            font-family: var(--english-font);
+            font-weight: 600;
+        }
+
+        /* ===== Typography Hierarchy ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--arabic-font);
+            font-weight: 700;
+            color: var(--primary-white); /* Changed to white for card sections */
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 20px;
+            margin-bottom: 3rem;
+            display: inline-block;
+            color: var(--primary-purple); /* Keep section titles in purple */
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 120px;
+            height: 5px;
+            background: var(--accent-gold);
+            border-radius: 3px;
+        }
+
+        /* Strategy section title line - EXACT LENGTH OF TEXT */
+        .strategy-section .section-title h2::after {
+            width: 100%; /* Line exactly the length of the text */
+            background: var(--accent-gold);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--primary-white); /* Changed to white for cards */
+        }
+
+        p {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 900px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        /* ===== Container ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--container-padding);
+        }
+
+        /* ===== Navbar (EXACT COPY of old site) ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background-color: var(--primary-purple);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(64, 40, 57, 0.15);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 25px rgba(64, 40, 57, 0.25);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            height: 50px;
+            width: auto;
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .navbar-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-arabic {
+            font-family: var(--arabic-font);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-white);
+            line-height: 1.2;
+        }
+
+        .brand-english {
+            font-family: var(--english-font);
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-nav {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--primary-white);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 8px 0;
+            transition: color var(--transition-speed) ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width var(--transition-speed) ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-link.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* ===== Hero Section - UPDATED ===== */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(64, 40, 57, 0.9) 0%, rgba(45, 28, 41, 0.95) 100%), 
+                        url('https://i.postimg.cc/26q3r1dL/Screenshot-2026-01-05-195953.png') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--primary-white);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 40px 20px;
+            z-index: 2;
+        }
+
+        .hero-logo {
+            height: 140px;
+            width: auto;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--primary-white);
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-decoration: none !important; /* Remove underline */
+        }
+
+        /* Hero Slider Container */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: var(--card-radius);
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(247, 166, 22, 0.3);
+        }
+
+        .slogan-slide {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .slogan-slide.active {
+            opacity: 1;
+        }
+
+        .slogan-arabic {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-white);
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .slogan-english {
+            font-family: var(--english-font);
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+            line-height: 1.4;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--accent-gold);
+            transform: scale(1.2);
+        }
+
+        .hero-cta {
+            margin-top: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: var(--accent-gold);
+            color: var(--primary-purple);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all var(--transition-speed) ease;
+            border: 2px solid var(--accent-gold);
+            margin: 0 15px;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--accent-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(247, 166, 22, 0.3);
+        }
+
+        .cta-button.outline {
+            background-color: transparent;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .cta-button.outline:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-purple);
+        }
+
+        /* ===== Section Common Styles ===== */
+        .section {
+            padding: var(--app-section-padding);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            position: relative;
+            border-bottom: 2px solid rgba(64, 40, 57, 0.1); /* Section separator line */
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        /* ===== Introduction Section - UPDATED ===== */
+        .introduction-section {
+            background-color: var(--primary-white);
+            padding-top: 40px;
+        }
+
+        .intro-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(64, 40, 57, 0.08) 0%, rgba(247, 166, 22, 0.05) 100%);
+            border-radius: var(--card-radius);
+            border-right: 5px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .intro-content p {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            text-align: justify;
+            color: var(--dark-purple);
+        }
+
+        /* ===== Strategy Section - UPDATED ===== */
+        .strategy-section {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%); /* Dark background for cards */
+            position: relative;
+        }
+
+        .strategy-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--card-radius);
+            padding: 35px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all var(--transition-speed) ease;
+            border-top: 5px solid var(--accent-gold);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-gold);
+            border: 2px solid var(--accent-gold); /* Hover frame effect */
+        }
+
+        .strategy-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .strategy-card h3 {
+            color: var(--primary-white); /* White text */
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .strategy-card p {
+            position: relative;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.9); /* White text with slight transparency */
+        }
+
+        .strategy-card ul {
+            text-align: right;
+            padding-right: 25px;
+            font-size: 1.15rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .strategy-card li {
+            margin-bottom: 10px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9); /* White text */
+        }
+
+        .strategy-card li:before {
+            content: "•";
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            position: absolute;
+            right: -20px;
+        }
+
+        /* ===== Scope of Work Section - UPDATED ===== */
+        .scope-section {
+            background-color: var(--primary-white);
+        }
+
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .scope-item {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            color: var(--primary-white);
+            padding: 30px;
+            border-radius: var(--card-radius);
+            text-align: center;
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scope-item:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--accent-gold); /* Hover frame effect */
+            box-shadow: 0 15px 30px rgba(247, 166, 22, 0.2);
+        }
+
+        .scope-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            color: var(--accent-gold);
+        }
+
+        .scope-count {
+            display: block;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .scope-item h4 {
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 2;
+            color: var(--primary-white);
+        }
+
+        .scope-item p {
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Centers Section - UPDATED */
+        .centers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .center-card {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            border-radius: var(--card-radius);
+            padding: 25px;
+            text-align: center;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .center-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold); /* Hover frame effect */
+            box-shadow: 0 15px 30px rgba(64, 40, 57, 0.15);
+        }
+
+        .center-card.main-center {
+            border: 3px solid var(--accent-gold);
+            transform: scale(1.02);
+        }
+
+        .center-card.main-center:hover {
+            transform: scale(1.02) translateY(-10px);
+            border-color: var(--accent-gold);
+        }
+
+        .center-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .center-card h4 {
+            color: var(--primary-white);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .center-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .center-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .center-button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: var(--accent-gold);
+            color: var(--primary-purple);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all var(--transition-speed) ease;
+            border: 2px solid var(--accent-gold);
+            text-align: center;
+            width: 100%;
+        }
+
+        .center-button.secondary {
+            background: transparent;
+            color: var(--accent-gold);
+        }
+
+        .center-button:hover {
+            background: var(--primary-purple);
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .center-button.secondary:hover {
+            background: var(--accent-gold);
+            color: var(--primary-purple);
+        }
+
+        .center-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            background: var(--accent-gold);
+            color: var(--primary-purple);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        /* ===== Administrative Council - UPDATED ===== */
+        .council-section {
+            background-color: var(--primary-purple);
+        }
+
+        /* التعديل: زيادة ارتفاع كروت المجلس */
+        .council-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all var(--transition-speed) ease;
+            height: 520px; /* زدنا الارتفاع من 480px إلى 520px */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .council-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--accent-gold); /* Hover frame effect */
+        }
+
+        /* التعديل: زيادة مساحة الهيدر لضمان ظهور الاسم كاملاً */
+        .council-header {
+            background: linear-gradient(135deg, rgba(64, 40, 57, 0.8) 0%, rgba(45, 28, 41, 0.9) 100%);
+            color: var(--primary-white);
+            padding: 40px 25px 30px; /* زدنا التباعد العلوي */
+            text-align: center;
+            position: relative;
+            overflow: visible; /* تغيير من hidden إلى visible */
+            min-height: 150px; /* زيادة الارتفاع الأدنى */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* توسيط المحتوى */
+            align-items: center;
+        }
+
+        /* التعديل: تحسين موضع الدور */
+        .council-role {
+            color: var(--accent-gold);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* التعديل: تحسين موضع الأسماء */
+        .council-header h3 {
+            color: var(--primary-white); /* White text for names */
+            font-size: 1.6rem; /* تكبير حجم الخط قليلاً */
+            margin: 0;
+            line-height: 1.3;
+            padding: 10px 0;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+        }
+
+        .council-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* التعديل: تحسين موضع الصور */
+        .council-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent-gold);
+            margin: -70px auto 25px; /* تعديل الهامش العلوي */
+            background: var(--primary-white);
+            padding: 5px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 3; /* زيادة z-index */
+        }
+
+        .council-body p {
+            color: rgba(255, 255, 255, 0.9); /* White text */
+        }
+
+        /* Updated Members Grid */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .member-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--card-radius);
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid transparent;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .member-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold); /* Hover frame effect */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            color: var(--primary-white); /* White text */
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .member-center {
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .member-bio {
+            color: rgba(255, 255, 255, 0.9); /* White text */
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* ===== Members Data Section - UPDATED ===== */
+        .members-section {
+            background-color: var(--primary-white);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            color: var(--primary-white);
+            padding: 20px 15px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .data-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table tr:hover {
+            background-color: rgba(64, 40, 57, 0.05);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Updated Statistics Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            color: var(--primary-white);
+            padding: 30px;
+            border-radius: var(--card-radius);
+            text-align: center;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 10px 25px rgba(64, 40, 57, 0.2);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            min-height: 180px; /* إضافة ارتفاع أدنى للكروت */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(64, 40, 57, 0.3);
+            border-color: var(--accent-gold); /* Hover frame effect */
+        }
+
+        /* التعديل: تغيير لون عنوان "الإحصائيات العامة" إلى اللون النبيتي */
+        .members-section h3 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-purple) !important; /* اللون النبيتي */
+            font-size: 2rem;
+        }
+
+        .stat-card h4 {
+            color: var(--primary-white);
+            margin-top: 15px;
+            font-size: 1.3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-count {
+            display: block;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--accent-gold);
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== Partnerships Section - UPDATED ===== */
+        .partnerships-section {
+            background-color: var(--primary-white);
+        }
+
+        .partner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .partner-card {
+            background: var(--primary-white);
+            border-radius: var(--card-radius);
+            padding: 35px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 180px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all var(--transition-speed) ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(64, 40, 57, 0.15);
+            border-color: var(--accent-gold); /* Hover frame effect */
+        }
+
+        .partner-logo {
+            max-width: 85%;
+            max-height: 90px;
+            filter: grayscale(100%);
+            opacity: 0.8;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .partner-card:hover .partner-logo {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* ===== Projects Platform - UPDATED ===== */
+        .projects-section {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all var(--transition-speed) ease;
+            height: 100%;
+            border: 2px solid transparent;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-gold); /* Hover frame effect */
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, rgba(64, 40, 57, 0.8) 0%, rgba(45, 28, 41, 0.9) 100%);
+            color: var(--primary-white);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header h3 {
+            color: var(--primary-white); /* White text */
+            margin-bottom: 10px;
+        }
+
+        .project-header p {
+            color: var(--accent-gold); /* Orange text */
+            font-size: 1.1rem;
+        }
+
+        /* REMOVED Project Status Labels */
+        .project-status {
+            display: none; /* Completely removed the status labels */
+        }
+
+        .project-body {
+            padding: 30px;
+        }
+
+        .project-body p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: rgba(255, 255, 255, 0.9); /* White text */
+        }
+
+        .project-highlight {
+            border: 4px solid var(--accent-gold);
+            transform: scale(1.03);
+        }
+
+        .project-highlight:hover {
+            transform: scale(1.03) translateY(-12px);
+            border-color: var(--accent-gold);
+        }
+
+        /* ===== Contact Section - UPDATED ===== */
+        .contact-section {
+            background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            border-radius: var(--card-radius);
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all var(--transition-speed) ease;
+            border-top: 5px solid var(--accent-gold);
+            text-align: center;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(64, 40, 57, 0.15);
+            border-top-color: var(--accent-gold);
+            border: 2px solid var(--accent-gold); /* Hover frame effect */
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card h3 {
+            position: relative;
+            z-index: 1;
+            color: var(--primary-white); /* White text */
+        }
+
+        .contact-card p {
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.9); /* White text */
+        }
+
+        /* Registration Form */
+        .registration-form {
+            background: var(--primary-white);
+            border-radius: var(--card-radius);
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            border: 2px solid var(--accent-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-title {
+            color: var(--primary-purple);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--accent-gold);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-family: var(--arabic-font);
+            transition: all var(--transition-speed) ease;
+            background: #f9f9f9;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: var(--primary-white);
+            box-shadow: 0 0 0 3px rgba(247, 166, 22, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-family: var(--arabic-font);
+            background: #f9f9f9;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: var(--primary-white);
+            box-shadow: 0 0 0 3px rgba(247, 166, 22, 0.1);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-label:hover {
+            background: rgba(64, 40, 57, 0.05);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-gold);
+        }
+
+        .submit-button {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 40px auto 0;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #ffc107 100%);
+            color: var(--primary-purple);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 10px 25px rgba(247, 166, 22, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(247, 166, 22, 0.4);
+        }
+
+        .submit-button:active {
+            transform: translateY(-2px);
+        }
+
+        /* ===== Mobile App Footer Navigation ===== */
+        .app-footer-nav {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: var(--primary-white);
+            border-top: 2px solid var(--accent-gold);
+            z-index: 999;
+            display: none; /* Hidden on desktop, shown on mobile */
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-nav-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 5px;
+        }
+
+        .app-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: all var(--transition-speed) ease;
+            flex: 1;
+            max-width: 80px;
+        }
+
+        .app-nav-item:hover {
+            background: rgba(64, 40, 57, 0.05);
+        }
+
+        .app-nav-item.active {
+            background: rgba(247, 166, 22, 0.1);
+        }
+
+        .app-nav-icon {
+            font-size: 1.2rem;
+            color: var(--primary-purple);
+            margin-bottom: 5px;
+        }
+
+        .app-nav-text {
+            font-size: 0.75rem;
+            color: var(--primary-purple);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .app-nav-item.active .app-nav-icon,
+        .app-nav-item.active .app-nav-text {
+            color: var(--accent-gold);
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            color: var(--primary-white);
+            padding: 80px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo {
+            height: 70px;
+            margin-bottom: 25px;
+        }
+
+        .footer-slogan {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .footer-links h3 {
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-gold);
+            border-radius: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: all var(--transition-speed) ease;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-right: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--primary-white);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all var(--transition-speed) ease;
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent-gold);
+            color: var(--primary-purple);
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 20px rgba(247, 166, 22, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+        .delay-4 { transition-delay: 0.8s; }
+
+        /* ===== Scroll to Top ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 80px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #ffc107 100%);
+            color: var(--primary-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.3rem;
+            box-shadow: 0 8px 25px rgba(247, 166, 22, 0.4);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-purple);
+            color: var(--accent-gold);
+            transform: translateY(-8px) rotate(360deg);
+            box-shadow: 0 15px 30px rgba(64, 40, 57, 0.3);
+        }
+
+        /* ===== Success Message Modal ===== */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .success-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--primary-white);
+            border-radius: var(--card-radius);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transform: translateY(30px);
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .success-modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .modal-message {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .modal-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent-gold);
+            color: var(--primary-purple);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .modal-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(247, 166, 22, 0.3);
+        }
+
+        /* ===== Responsive Design ===== */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 95%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            .hero-title { font-size: 3rem; }
+            .hero-logo { height: 120px; }
+            .section { padding: 80px 0; }
+            .council-card {
+                height: 500px; /* Adjusted for tablet */
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Show mobile app footer navigation */
+            .app-footer-nav {
+                display: block;
+            }
+            
+            /* Adjust scroll to top button */
+            .scroll-top {
+                bottom: 80px;
+            }
+            
+            /* Adjust footer padding */
+            .footer {
+                padding-bottom: 120px;
+            }
+            
+            .navbar-nav {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--primary-purple);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                gap: 30px;
+                transition: right var(--transition-speed) ease;
+                z-index: 999;
+            }
+
+            .navbar-nav.active {
+                right: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .hero-slider {
+                height: 180px;
+                margin: 30px auto;
+            }
+
+            .slogan-arabic {
+                font-size: 1.7rem;
+            }
+
+            .slogan-english {
+                font-size: 1.3rem;
+            }
+
+            .cta-button {
+                display: block;
+                margin: 15px auto;
+                width: 90%;
+                max-width: 300px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .registration-form {
+                padding: 30px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .center-buttons {
+                flex-direction: column;
+            }
+            
+            .council-card {
+                height: 480px; /* Adjusted for mobile */
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 70px 0;
+            }
+
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.9rem; }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-logo {
+                height: 100px;
+            }
+
+            .hero-slider {
+                height: 160px;
+                padding: 20px;
+            }
+
+            .slogan-arabic {
+                font-size: 1.5rem;
+            }
+
+            .slogan-english {
+                font-size: 1.2rem;
+            }
+
+            .intro-content,
+            .strategy-card,
+            .council-card,
+            .project-card,
+            .contact-card {
+                padding: 25px;
+            }
+
+            .scope-item,
+            .center-card,
+            .member-card,
+            .stat-card,
+            .partner-card {
+                padding: 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            /* App footer navigation adjustments */
+            .app-nav-text {
+                font-size: 0.7rem;
+            }
+            
+            .app-nav-item {
+                padding: 8px 8px;
+            }
+            
+            .center-buttons {
+                width: 100%;
+            }
+            
+            .council-card {
+                height: 460px; /* Final adjustment for small mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="navbar-brand">
+                <img src="https://i.postimg.cc/W1zdGt5M/Picsart-25-12-31-22-03-18-135.png" alt="اتحاد شباب الدقهلية" class="navbar-logo">
+                <div class="brand-text">
+                    <div class="brand-arabic">اتحاد شباب الدقهلية</div>
+                    <div class="brand-english english-text">Union of Dakahlia Youth</div>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="navbar-nav" id="navbarNav">
+                <li class="nav-item"><a href="#home" class="nav-link active">الرئيسية</a></li>
+                <li class="nav-item"><a href="#introduction" class="nav-link">تمهيد الاتحاد</a></li>
+                <li class="nav-item"><a href="#strategy" class="nav-link">الاستراتيجية</a></li>
+                <li class="nav-item"><a href="#scope" class="nav-link">نطاق العمل</a></li>
+                <li class="nav-item"><a href="#council" class="nav-link">المجلس الإداري</a></li>
+                <li class="nav-item"><a href="#members" class="nav-link">بيانات الأعضاء</a></li>
+                <li class="nav-item"><a href="#partnerships" class="nav-link">الشراكات</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link">منصة المشاريع</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile App Footer Navigation -->
+    <div class="app-footer-nav">
+        <div class="app-nav-container">
+            <a href="#home" class="app-nav-item active">
+                <i class="fas fa-home app-nav-icon"></i>
+                <span class="app-nav-text">الرئيسية</span>
+            </a>
+            <a href="#strategy" class="app-nav-item">
+                <i class="fas fa-bullseye app-nav-icon"></i>
+                <span class="app-nav-text">الاستراتيجية</span>
+            </a>
+            <a href="#council" class="app-nav-item">
+                <i class="fas fa-users app-nav-icon"></i>
+                <span class="app-nav-text">المجلس</span>
+            </a>
+            <a href="#projects" class="app-nav-item">
+                <i class="fas fa-project-diagram app-nav-icon"></i>
+                <span class="app-nav-text">المشاريع</span>
+            </a>
+            <a href="#contact" class="app-nav-item">
+                <i class="fas fa-envelope app-nav-icon"></i>
+                <span class="app-nav-text">تواصل</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section with Slider -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <img src="https://i.postimg.cc/W1zdGt5M/Picsart-25-12-31-22-03-18-135.png" alt="اتحاد شباب الدقهلية" class="hero-logo">
+                <h1 class="hero-title">اتحاد شباب الدقهلية</h1>
+                <h2 class="hero-subtitle english-text">Union of Dakahlia Youth</h2>
+                
+                <!-- Slider Container -->
+                <div class="hero-slider">
+                    <div class="slogan-slide active" id="slide1">
+                        <span class="slogan-arabic">#عطاء مستمر… أثر لا ينتهي</span>
+                        <span class="slogan-english english-text">#Continuous Giving… Endless Impact</span>
+                    </div>
+                    <div class="slogan-slide" id="slide2">
+                        <span class="slogan-arabic">#شباب الدقهلية.. قادة المستقبل</span>
+                        <span class="slogan-english english-text">#Dakahlia Youth.. Future Leaders</span>
+                    </div>
+                    <div class="slogan-slide" id="slide3">
+                        <span class="slogan-arabic">#معًا نبني ونطور</span>
+                        <span class="slogan-english english-text">#Together We Build and Develop</span>
+                    </div>
+                </div>
+                
+                <!-- Slider Dots -->
+                <div class="slider-dots">
+                    <div class="slider-dot active" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot" data-slide="2"></div>
+                </div>
+                
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9); margin-top: 30px;">
+                    منظمة شبابية رسمية تابعة لمحافظة الدقهلية، تهدف إلى تمكين الشباب وتنمية قدراتهم القيادية وخلق فرص حقيقية للإبداع والتطوير.
+                </p>
+                
+                <div class="hero-cta">
+                    <a href="#join" class="cta-button">انضم إلينا</a>
+                    <a href="#projects" class="cta-button outline">استكشف مشاريعنا</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="introduction" class="section introduction-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>تمهيد الاتحاد</h2>
+                <p class="section-subtitle">دور اتحاد شباب الدقهلية في تمكين الشباب وبناء المستقبل</p>
+            </div>
+            
+            <div class="intro-content fade-in">
+                <p>
+                    <strong>اتحاد شباب الدقهلية</strong> هو كيان شبابي رسمي تابع لمحافظة الدقهلية، تم إنشاؤه بهدف تمكين الشباب الدقهلاوي وتطوير مهاراتهم القيادية والإبداعية. 
+                    يعمل الاتحاد تحت مظلة المحافظة وبالتنسيق مع الجهات الحكومية والقطاع الخاص لخلق بيئة داعمة للشباب.
+                </p>
+                <p>
+                    يركز الاتحاد على اكتشاف المواهب الشابة وتنميتها، وتوفير فرص التدريب والتأهيل، وتعزيز المشاركة المجتمعية الفاعلة، 
+                    وبناء شراكات استراتيجية تساهم في تحقيق رؤية مصر 2030 في مجال تنمية الشباب.
+                </p>
+                <p>
+                    يضم الاتحاد في عضويته نخبة من الشباب المؤهل من مختلف مراكز محافظة الدقهلية، ويعمل من خلال لجان متخصصة 
+                    تغطي جميع مجالات العمل الشبابي والتنموي.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section id="strategy" class="section strategy-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: var(--primary-white);">الاستراتيجية والأهداف</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">رؤيتنا ورسالتنا وأهدافنا الاستراتيجية لتمكين شباب الدقهلية</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="strategy-card fade-in delay-1">
+                    <div class="strategy-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>الرؤية</h3>
+                    <p>أن نكون الكيان الشبابي الرائد في محافظة الدقهلية، القادر على تمكين الشباب وبناء قادة المستقبل الذين يساهمون في تنمية المجتمع وتحقيق رؤية مصر 2030.</p>
+                </div>
+                
+                <div class="strategy-card fade-in delay-2">
+                    <div class="strategy-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>الرسالة</h3>
+                    <p>تمكين شباب الدقهلية من خلال برامج تأهيلية وتدريبية متخصصة، وخلق فرص حقيقية للإبداع والابتكار، وتعزيز القيم الوطنية والانتماء المجتمعي.</p>
+                </div>
+                
+                <div class="strategy-card fade-in delay-3">
+                    <div class="strategy-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>الأهداف الاستراتيجية</h3>
+                    <ul>
+                        <li>تنمية المهارات القيادية والإبداعية للشباب</li>
+                        <li>خلق فرص تدريب وتوظيف للشباب</li>
+                        <li>تعزيز المشاركة المجتمعية للشباب</li>
+                        <li>بناء شراكات محلية ودولية</li>
+                        <li>اكتشاف ورعاية المواهب الشابة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scope of Work Section -->
+    <section id="scope" class="section scope-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>نطاق العمل</h2>
+                <p class="section-subtitle">مراكز محافظة الدقهلية التي يغطيها الاتحاد</p>
+            </div>
+            
+            <div class="scope-grid">
+                <div class="scope-item fade-in">
+                    <div class="scope-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <span class="scope-count">15</span>
+                    <h4>مركز حيوي</h4>
+                    <p>مركز رئيسي في المحافظة</p>
+                </div>
+                
+                <div class="scope-item fade-in delay-1">
+                    <div class="scope-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span class="scope-count">850+</span>
+                    <h4>عضو نشط</h4>
+                    <p>شباب من مختلف المراكز</p>
+                </div>
+                
+                <div class="scope-item fade-in delay-2">
+                    <div class="scope-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <span class="scope-count">45+</span>
+                    <h4>فعالية سنوية</h4>
+                    <p>فعاليات وأنشطة متنوعة</p>
+                </div>
+                
+                <div class="scope-item fade-in delay-3">
+                    <div class="scope-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <span class="scope-count">25+</span>
+                    <h4>شراكة فاعلة</h4>
+                    <p>مع مؤسسات محلية ودولية</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 70px;">
+                <h3 style="text-align: center; margin-bottom: 40px; color: var(--primary-purple);">مراكز المحافظة المشمولة</h3>
+                <div class="centers-grid">
+                    <div class="center-card main-center fade-in">
+                        <img src="https://images.unsplash.com/photo-1588591795084-1770cb3be374?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="المنصورة" class="center-image">
+                        <h4>المنصورة</h4>
+                        <p>المقر الرئيسي للاتحاد والمركز القيادي</p>
+                        <!-- REMOVED "Main Headquarters" button, kept only "Visit Center" -->
+                        <div class="center-buttons">
+                            <a href="Mansoura.html" class="center-button">زيارة المركز</a>
+                        </div>
+                        <span class="center-badge">مقر رئيسي</span>
+                    </div>
+                    
+                    <div class="center-card fade-in delay-1">
+                        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="ميت غمر" class="center-image">
+                        <h4>ميت غمر</h4>
+                        <p>فرع رئيسي لأنشطة التنمية المجتمعية</p>
+                        <!-- REMOVED "Main Headquarters" button, kept only "Visit Center" -->
+                        <div class="center-buttons">
+                            <a href="MeetGhamr.html" class="center-button">زيارة المركز</a>
+                        </div>
+                        <span class="center-badge">فرع رئيسي</span>
+                    </div>
+                    
+                    <div class="center-card fade-in delay-2">
+                        <img src="https://images.unsplash.com/photo-1518834103328-6d42e2c2f4f6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="أجا" class="center-image">
+                        <h4>أجا</h4>
+                        <p>فرع نشط للتوعية الصحية والبرامج المجتمعية</p>
+                        <!-- REMOVED "Main Headquarters" button, kept only "Visit Center" -->
+                        <div class="center-buttons">
+                            <a href="Aga.html" class="center-button">زيارة المركز</a>
+                        </div>
+                        <span class="center-badge">فرع نشط</span>
+                    </div>
+                    
+                    <div class="center-card fade-in delay-3">
+                        <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="المنزلة" class="center-image">
+                        <h4>المنزلة</h4>
+                        <p>فرع جديد لأنشطة البيئة والاستدامة</p>
+                        <!-- REMOVED "Main Headquarters" button, kept only "Visit Center" -->
+                        <div class="center-buttons">
+                            <a href="ElManzala.html" class="center-button">زيارة المركز</a>
+                        </div>
+                        <span class="center-badge">فرع جديد</span>
+                    </div>
+                    
+                    <div class="center-card fade-in delay-1">
+                        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="طلخا" class="center-image">
+                        <h4>طلخا</h4>
+                        <p>فرع نشط للتعليم والتكنولوجيا</p>
+                        <!-- REMOVED "Main Headquarters" button, kept only "Visit Center" -->
+                        <div class="center-buttons">
+                            <a href="Talkha.html" class="center-button">زيارة المركز</a>
+                        </div>
+                        <span class="center-badge">فرع نشط</span>
+                    </div>
+                    
+                    <div class="center-card fade-in delay-2">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="شربين" class="center-image">
+                        <h4>شربين</h4>
+                        <p>فرع جديد للزراعة والتنمية الريفية</p>
+                        <!-- REMOVED "Main Headquarters" button, kept only "Visit Center" -->
+                        <div class="center-buttons">
+                            <a href="Sherbin.html" class="center-button">زيارة المركز</a>
+                        </div>
+                        <span class="center-badge">فرع جديد</span>
+                    </div>
+                    
+                    <div class="center-card fade-in delay-3">
+                        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="سنبلاوين" class="center-image">
+                        <h4>سنبلاوين</h4>
+                        <p>فرع جديد للتنمية الزراعية والتدريب</p>
+                        <!-- REMOVED "Main Headquarters" button, kept only "Visit Center" -->
+                        <div class="center-buttons">
+                            <a href="Sinbillawin.html" class="center-button">زيارة المركز</a>
+                        </div>
+                        <span class="center-badge">فرع جديد</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Administrative Council -->
+    <section id="council" class="section council-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: var(--primary-white);">المجلس الإداري</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">الهيكل القيادي لاتحاد شباب الدقهلية</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="council-card fade-in">
+                    <div class="council-header">
+                        <div class="council-role">الرئيس</div>
+                        <h3>المهندس / أحمد منصور</h3>
+                    </div>
+                    <div class="council-body">
+                        <div class="council-photo" style="background-image: url('https://i.postimg.cc/hPn43yYX/mansour.jpg'); background-size: cover; background-position: center;"></div>
+                        <p>خبير في التنمية الشبابية والقيادة، ورئيس اتحاد شباب الدقهلية منذ تأسيسه، حاصل على العديد من الجوائز المحلية والعربية في مجال العمل التطوعي.</p>
+                        <div class="social-links" style="justify-content: center; margin-top: 20px;">
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="council-card fade-in delay-1">
+                    <div class="council-header">
+                        <div class="council-role">نائب الرئيس</div>
+                        <h3>محمود محمد</h3>
+                    </div>
+                    <div class="council-body">
+                        <div class="council-photo" style="background-image: url('https://i.postimg.cc/fLXZ8mjY/mahmoud.jpg'); background-size: cover; background-position: center;"></div>
+                        <p>متخصص في الإدارة والتنظيم، وناشط شبابي متميز، يشرف على الجانب التنفيذي لأنشطة الاتحاد وتنسيق العمل بين المراكز المختلفة.</p>
+                        <div class="social-links" style="justify-content: center; margin-top: 20px;">
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="council-card fade-in delay-2">
+                    <div class="council-header">
+                        <div class="council-role">مطور الموقع</div>
+                        <h3>المهندس / إبراهيم صلاح</h3>
+                    </div>
+                    <div class="council-body">
+                        <div class="council-photo" style="background-image: url('https://i.postimg.cc/RVv9T33N/1.jpg'); background-size: cover; background-position: center;"></div>
+                        <p>مطور ويب وخبير في التكنولوجيا، يشرف على الجانب التقني للاتحاد وتطوير المنصات الإلكترونية والأنظمة الداخلية.</p>
+                        <div class="social-links" style="justify-content: center; margin-top: 20px;">
+                            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 60px;">
+                <h3 style="text-align: center; margin-bottom: 40px; color: var(--primary-white);">أعضاء المجلس</h3>
+                <div class="members-grid">
+                    <div class="member-card fade-in">
+                        <div class="member-name">أ. خالد محمد</div>
+                        <div class="member-center">ممثل مركز المنصورة</div>
+                        <div class="member-bio">مسؤول عن التخطيط الاستراتيجي وتنظيم الفعاليات الرئيسية في المركز.</div>
+                    </div>
+                    
+                    <div class="member-card fade-in delay-1">
+                        <div class="member-name">أ. مريم أحمد</div>
+                        <div class="member-center">ممثلة مركز ميت غمر</div>
+                        <div class="member-bio">تشرف على برامج التنمية المجتمعية والمبادرات الاجتماعية.</div>
+                    </div>
+                    
+                    <div class="member-card fade-in delay-2">
+                        <div class="member-name">أ. عمرو علي</div>
+                        <div class="member-center">ممثل مركز أجا</div>
+                        <div class="member-bio">مسؤول عن برامج التوعية الصحية والأنشطة الرياضية.</div>
+                    </div>
+                    
+                    <div class="member-card fade-in delay-3">
+                        <div class="member-name">أ. نادية حسن</div>
+                        <div class="member-center">ممثلة مركز طلخا</div>
+                        <div class="member-bio">تشرف على برامج التعليم والتكنولوجيا وورش العمل التدريبية.</div>
+                    </div>
+                    
+                    <div class="member-card fade-in">
+                        <div class="member-name">أ. يوسف محمود</div>
+                        <div class="member-center">ممثل مركز شربين</div>
+                        <div class="member-bio">مسؤول عن مشاريع البيئة والزراعة والتنمية الريفية.</div>
+                    </div>
+                    
+                    <div class="member-card fade-in delay-1">
+                        <div class="member-name">أ. هدى سعيد</div>
+                        <div class="member-center">ممثلة مركز المنزلة</div>
+                        <div class="member-bio">تشرف على برامج الصناعات الصغيرة وتنمية المشروعات.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Members Data Section -->
+    <section id="members" class="section members-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>بيانات الأعضاء</h2>
+                <p class="section-subtitle">إحصاءات وأرقام عن أعضاء اتحاد شباب الدقهلية</p>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>المركز</th>
+                            <th>عدد الأعضاء</th>
+                            <th>النشاط الرئيسي</th>
+                            <th>المشاريع المنفذة</th>
+                            <th>التقييم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>المنصورة</td>
+                            <td>250 عضو</td>
+                            <td>التدريب والقيادة</td>
+                            <td>15 مشروع</td>
+                            <td><span style="color: var(--accent-gold);">★★★★★</span></td>
+                        </tr>
+                        <tr>
+                            <td>ميت غمر</td>
+                            <td>180 عضو</td>
+                            <td>التنمية المجتمعية</td>
+                            <td>12 مشروع</td>
+                            <td><span style="color: var(--accent-gold);">★★★★☆</span></td>
+                        </tr>
+                        <tr>
+                            <td>أجا</td>
+                            <td>120 عضو</td>
+                            <td>التوعية الصحية</td>
+                            <td>8 مشاريع</td>
+                            <td><span style="color: var(--accent-gold);">★★★★☆</span></td>
+                        </tr>
+                        <tr>
+                            <td>طلخا</td>
+                            <td>95 عضو</td>
+                            <td>التعليم والتكنولوجيا</td>
+                            <td>6 مشاريع</td>
+                            <td><span style="color: var(--accent-gold);">★★★☆☆</span></td>
+                        </tr>
+                        <tr>
+                            <td>شربين</td>
+                            <td>85 عضو</td>
+                            <td>البيئة والزراعة</td>
+                            <td>5 مشاريع</td>
+                            <td><span style="color: var(--accent-gold);">★★★☆☆</span></td>
+                        </tr>
+                        <tr>
+                            <td>المنزلة</td>
+                            <td>75 عضو</td>
+                            <td>الصناعات الصغيرة</td>
+                            <td>4 مشاريع</td>
+                            <td><span style="color: var(--accent-gold);">★★★☆☆</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 70px; text-align: center;">
+                <h3 style="margin-bottom: 40px;">إحصائيات عامة</h3>
+                <div class="stats-grid">
+                    <div class="stat-card fade-in">
+                        <span class="stat-count">60%</span>
+                        <h4>أعضاء جامعيين</h4>
+                    </div>
+                    
+                    <div class="stat-card fade-in delay-1">
+                        <span class="stat-count">40%</span>
+                        <h4>أعضاء خريجين</h4>
+                    </div>
+                    
+                    <div class="stat-card fade-in delay-2">
+                        <span class="stat-count">55%</span>
+                        <h4>أعضاء إناث</h4>
+                    </div>
+                    
+                    <div class="stat-card fade-in delay-3">
+                        <span class="stat-count">45%</span>
+                        <h4>أعضاء ذكور</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnerships Section -->
+    <section id="partnerships" class="section partnerships-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>الشراكات الاستراتيجية</h2>
+                <p class="section-subtitle">شركاؤنا في تمكين شباب الدقهلية</p>
+            </div>
+            
+            <div class="partner-grid">
+                <div class="partner-card fade-in">
+                    <img src="https://via.placeholder.com/180x70/402839/FFFFFF?text=وزارة+الشباب" alt="وزارة الشباب" class="partner-logo">
+                </div>
+                
+                <div class="partner-card fade-in delay-1">
+                    <img src="https://via.placeholder.com/180x70/402839/FFFFFF?text=محافظة+الدقهلية" alt="محافظة الدقهلية" class="partner-logo">
+                </div>
+                
+                <div class="partner-card fade-in delay-2">
+                    <img src="https://via.placeholder.com/180x70/402839/FFFFFF?text=جامعة+المنصورة" alt="جامعة المنصورة" class="partner-logo">
+                </div>
+                
+                <div class="partner-card fade-in delay-3">
+                    <img src="https://via.placeholder.com/180x70/402839/FFFFFF?text=الغرفة+التجارية" alt="الغرفة التجارية" class="partner-logo">
+                </div>
+                
+                <div class="partner-card fade-in delay-1">
+                    <img src="https://via.placeholder.com/180x70/402839/FFFFFF?text=مؤسسة+مصر+الخير" alt="مؤسسة مصر الخير" class="partner-logo">
+                </div>
+                
+                <div class="partner-card fade-in delay-2">
+                    <img src="https://via.placeholder.com/180x70/402839/FFFFFF?text=بنك+التنمية" alt="بنك التنمية" class="partner-logo">
+                </div>
+                
+                <div class="partner-card fade-in delay-3">
+                    <img src="https://via.placeholder.com/180x70/402839/FFFFFF?text=الاتحاد+الأوروبي" alt="الاتحاد الأوروبي" class="partner-logo">
+                </div>
+                
+                <div class="partner-card fade-in">
+                    <img src="https://via.placeholder.com/180x70/402839/FFFFFF?text=البنك+الدولي" alt="البنك الدولي" class="partner-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Platform -->
+    <section id="projects" class="section projects-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: var(--primary-white);">منصة المشاريع</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">المشاريع الحالية والقادمة لاتحاد شباب الدقهلية</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="project-card project-highlight fade-in">
+                    <div class="project-header">
+                        <!-- REMOVED status label: <span class="project-status english-text">مشروع رئيسي</span> -->
+                        <h3>حملة الدقهلية بلا بطالة</h3>
+                        <p>Dakahlia Without Unemployment Campaign</p>
+                    </div>
+                    <div class="project-body">
+                        <p>مشروع وطني يهدف إلى تدريب وتأهيل 5000 شاب وشابة سنويًا في محافظة الدقهلية، وتوفير فرص عمل مناسبة مع الشركات والمصانع المحلية.</p>
+                        <div style="margin-top: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: var(--accent-gold);">التقدم:</span>
+                                <span style="color: var(--accent-gold);">65%</span>
+                            </div>
+                            <div style="height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden;">
+                                <div style="width: 65%; height: 100%; background: linear-gradient(90deg, var(--accent-gold) 0%, #ffc107 100%);"></div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+                            <span style="color: var(--accent-gold);"><i class="fas fa-calendar" style="color: var(--accent-gold);"></i> يناير 2024 - ديسمبر 2025</span>
+                            <span style="color: var(--accent-gold);"><i class="fas fa-users" style="color: var(--accent-gold);"></i> 5,000 مستفيد</span>
+                            <span style="color: var(--accent-gold);"><i class="fas fa-money-bill-wave" style="color: var(--accent-gold);"></i> ميزانية: 2 مليون جنيه</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in delay-1">
+                    <div class="project-header">
+                        <!-- REMOVED status label: <span class="project-status english-text">قيد التنفيذ</span> -->
+                        <h3>مبادرة محو الأمية الرقمية</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>تدريب كبار السن والشباب على المهارات الرقمية الأساسية لمواكبة التحول الرقمي في مصر، يشمل البرنامج أساسيات الحاسب الآلي واستخدام الإنترنت.</p>
+                        <div style="margin-top: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: var(--accent-gold);">التقدم:</span>
+                                <span style="color: var(--accent-gold);">40%</span>
+                            </div>
+                            <div style="height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden;">
+                                <div style="width: 40%; height: 100%; background: linear-gradient(90deg, var(--accent-gold) 0%, #ffc107 100%);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in delay-2">
+                    <div class="project-header">
+                        <!-- REMOVED status label: <span class="project-status english-text">قادم</span> -->
+                        <h3>برنامج القيادات الشابة</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>اكتشاف وتأهيل 100 قائد شاب من مختلف مراكز المحافظة لقيادة المشاريع التنموية، يتضمن البرنامج ورش عمل مكثفة وبرامج تدريبية متخصصة.</p>
+                        <div style="margin-top: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: var(--accent-gold);">يبدأ في:</span>
+                                <span style="color: var(--accent-gold);">سبتمبر 2024</span>
+                            </div>
+                            <div style="height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px;">
+                                <div style="width: 10%; height: 100%; background: var(--accent-gold);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Registration Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>تواصل معنا</h2>
+                <p class="section-subtitle">يسعدنا تواصلكم مع اتحاد شباب الدقهلية</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>العنوان</h3>
+                    <p>مقر اتحاد شباب الدقهلية<br>مدينة المنصورة - محافظة الدقهلية<br>جمهورية مصر العربية</p>
+                </div>
+                
+                <div class="contact-card fade-in delay-1">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>info@dakahliayouth.org<br>contact@dakahliaunion.gov.eg<br>support@dakahliayouth.org</p>
+                </div>
+                
+                <div class="contact-card fade-in delay-2">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>هواتف الاتصال</h3>
+                    <p>+20 50 123 4567<br>+20 50 765 4321<br>فاكس: +20 50 987 6543<br>الخط الساخن: 16445</p>
+                </div>
+            </div>
+            
+            <!-- Registration Form -->
+            <div id="join" class="registration-form fade-in delay-3">
+                <h3 class="form-title">انضم إلى اتحاد شباب الدقهلية</h3>
+                
+                <form id="registrationForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="fullName">الاسم الكامل *</label>
+                            <input type="text" id="fullName" class="form-control" required placeholder="أدخل اسمك الكامل">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">رقم الهاتف *</label>
+                            <input type="tel" id="phone" class="form-control" required placeholder="أدخل رقم هاتفك">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" class="form-control" required placeholder="example@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="status">الوضع التعليمي *</label>
+                            <select id="status" class="form-select" required>
+                                <option value="" selected disabled>اختر وضعك التعليمي</option>
+                                <option value="student">طالب</option>
+                                <option value="graduate">خريج</option>
+                                <option value="working">موظف</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">الهدف من الانضمام إلى الاتحاد *</label>
+                        <select id="goal" class="form-select" required>
+                            <option value="" selected disabled>اختر هدفك من الانضمام</option>
+                            <option value="hr">الموارد البشرية والتدريب</option>
+                            <option value="organization">التنظيم والإدارة</option>
+                            <option value="projects">إدارة المشاريع</option>
+                            <option value="media">الإعلام والتسويق</option>
+                            <option value="training">التدريب والتأهيل</option>
+                            <option value="events">تنظيم الفعاليات</option>
+                            <option value="development">التنمية المجتمعية</option>
+                            <option value="other">هدف آخر</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">مجالات الاهتمام (يمكن اختيار أكثر من مجال) *</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="hr">
+                                <span>الموارد البشرية</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="organization">
+                                <span>التنظيم والإدارة</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="projects">
+                                <span>إدارة المشاريع</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="media">
+                                <span>الإعلام والتسويق</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="training">
+                                <span>التدريب والتأهيل</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="events">
+                                <span>تنظيم الفعاليات</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="development">
+                                <span>التنمية المجتمعية</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="technology">
+                                <span>التكنولوجيا والبرمجة</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="message">رسالة أو ملاحظات إضافية</label>
+                        <textarea id="message" class="form-control" rows="4" placeholder="أضف أي ملاحظات أو رسالة تريد إرسالها..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-button">إرسال طلب الانضمام</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <img src="https://i.postimg.cc/W1zdGt5M/Picsart-25-12-31-22-03-18-135.png" alt="اتحاد شباب الدقهلية" class="footer-logo">
+                    <h3 class="footer-slogan">#عطاء مستمر… أثر لا ينتهي</h3>
+                    <p>اتحاد شباب الدقهلية - كيان شبابي رسمي تابع لمحافظة الدقهلية، يعمل على تمكين الشباب وتنمية مهاراتهم القيادية والإبداعية.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#introduction">تمهيد الاتحاد</a></li>
+                        <li><a href="#strategy">الاستراتيجية</a></li>
+                        <li><a href="#council">المجلس الإداري</a></li>
+                        <li><a href="#projects">منصة المشاريع</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>القوانين والسياسات</h3>
+                    <ul>
+                        <li><a href="#">شروط العضوية</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">اللوائح الداخلية</a></li>
+                        <li><a href="#">دليل المشاريع</a></li>
+                        <li><a href="#">التقارير السنوية</a></li>
+                        <li><a href="#">دليل اللجان المتخصصة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>اللجان المتخصصة</h3>
+                    <ul>
+                        <li><a href="#">لجنة الموارد البشرية</a></li>
+                        <li><a href="#">لجنة التنظيم والإدارة</a></li>
+                        <li><a href="#">لجنة إدارة المشاريع</a></li>
+                        <li><a href="#">لجنة الإعلام والتسويق</a></li>
+                        <li><a href="#">لجنة التدريب والتأهيل</a></li>
+                        <li><a href="#">لجنة تنظيم الفعاليات</a></li>
+                        <li><a href="#">لجنة التنمية المجتمعية</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 اتحاد شباب الدقهلية | Union of Dakahlia Youth. جميع الحقوق محفوظة.</p>
+                <p>هذا الموقع تابع لمحافظة الدقهلية - جمهورية مصر العربية</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">تم التطوير بواسطة: المهندس / إبراهيم صلاح</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="modal-title">شكرًا لتواصلكم معنا</h3>
+            <p class="modal-message">تم استلام رسالتك بنجاح. سيتم التواصل معك من قبل مطور الموقع أو قسم الموارد البشرية في أقرب وقت ممكن.</p>
+            <button class="modal-button" id="modalCloseBtn">حسنًا</button>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <a href="#home" class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollTopBtn = document.getElementById('scrollTop');
+            const appNavItems = document.querySelectorAll('.app-nav-item');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Scroll to top button
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+            
+            // Active nav link based on scroll position
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Active app footer nav based on scroll position
+            appNavItems.forEach(item => {
+                item.classList.remove('active');
+                const href = item.getAttribute('href');
+                if (href === `#${current}` || (current === '' && href === '#home')) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Section visibility animation
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight - 100) {
+                    section.classList.add('visible');
+                }
+            });
+            
+            // Fade-in elements animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navbarNav = document.getElementById('navbarNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navbarNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navbarNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                navbarNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slogan-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const totalSlides = slides.length;
+        
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Show current slide
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+        
+        // Initialize first slide
+        showSlide(0);
+        
+        // Auto slide every 5 seconds
+        setInterval(() => {
+            let nextSlide = (currentSlide + 1) % totalSlides;
+            showSlide(nextSlide);
+        }, 5000);
+        
+        // Dot click events
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // Success Modal
+        const successModal = document.getElementById('successModal');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        
+        modalCloseBtn.addEventListener('click', function() {
+            successModal.classList.remove('active');
+        });
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Form validation
+            const fullName = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const status = document.getElementById('status').value;
+            const goal = document.getElementById('goal').value;
+            const interests = document.querySelectorAll('input[name="interests"]:checked');
+            
+            if (!fullName || !phone || !email || !status || !goal || interests.length === 0) {
+                alert('يرجى ملء جميع الحقول الإلزامية (*)');
+                return;
+            }
+            
+            // Show success modal
+            successModal.classList.add('active');
+            
+            // Reset form
+            this.reset();
+            
+            // Scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize animations on load
+        window.addEventListener('load', function() {
+            // Trigger initial animations
+            const sections = document.querySelectorAll('section');
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight - 100) {
+                    section.classList.add('visible');
+                }
+            });
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+            
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.strategy-card, .council-card, .project-card, .contact-card, .member-card, .center-card, .scope-item, .stat-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('project-highlight')) {
+                        this.style.transform = 'translateY(-15px)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('project-highlight')) {
+                        this.style.transform = 'translateY(0)';
+                    } else {
+                        this.style.transform = 'translateY(-12px)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
